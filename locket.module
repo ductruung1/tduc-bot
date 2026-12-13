@@ -2,6 +2,9 @@
 #!name=Locket Remote Config VIP
 #!desc=Mở khóa caption tiếng Việt, khung VIP & quay video 45s
 
+[Header Rewrite]
+^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*\/namespaces\/firebase:fetch header-del If-None-Match
+
 [Script]
 LocketRemoteConfig = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*\/namespaces\/firebase:fetch, script-path=https://raw.githubusercontent.com/ductruung1/tduc-bot/main/locket/Locket.js, requires-body=true, max-size=-1, timeout=60
 

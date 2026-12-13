@@ -3,10 +3,10 @@
 #!desc=Mở khóa caption tiếng Việt, khung VIP & quay video 45s
 
 [Header Rewrite]
-^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*\/namespaces\/firebase:fetch header-del If-None-Match
+^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*\/namespaces\/.*:fetch header-del If-None-Match
 
 [Script]
-LocketRemoteConfig = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*\/namespaces\/firebase:fetch, script-path=https://raw.githubusercontent.com/ductruung1/tduc-bot/main/locket/Locket.js, requires-body=true, max-size=-1, timeout=60
+LocketRemoteConfig = type=http-response,pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/.*\/namespaces\/.*:fetch,requires-body=1,max-size=0,timeout=30,script-path=https://raw.githubusercontent.com/ductruung1/tduc-bot/main/locket/Locket.js
 
 [MITM]
 hostname = %APPEND% firebaseremoteconfig.googleapis.com
